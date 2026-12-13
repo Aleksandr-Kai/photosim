@@ -1996,12 +1996,12 @@
 			" f/" +
 			state.aperture +
 			"</text>" +
-			'<line x1="' +
+			'<line class="max-mark" x1="' +
 			rightX +
 			'" y1="18" x2="' +
 			rightX +
 			'" y2="30" stroke="var(--text-dim)" stroke-width="1.5"/>' +
-			'<text x="' +
+			'<text class="max-mark" x="' +
 			(rightX - 6) +
 			'" y="27" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--text-dim)">' +
 			SCENE_MAX_M +
@@ -2404,6 +2404,7 @@
 		icon.className = "close-icon";
 		var label = document.createElement("span");
 		label.className = "close-label";
+		label.setAttribute("data-i18n", "close");
 		label.textContent = UI_TEXT[currentLanguage].close;
 		btn.appendChild(icon);
 		btn.appendChild(label);
@@ -2453,10 +2454,18 @@
 		});
 
 		var resizeTimer = null;
-		window.addEventListener("resize", function () {
+		function scheduleRender() {
 			clearTimeout(resizeTimer);
 			resizeTimer = setTimeout(render, 100);
-		});
+		}
+		window.addEventListener("resize", scheduleRender);
+		// "resize" alone misses some layout changes (e.g. the Android app
+		// hiding its system bars right after launch, which makes the scene
+		// taller without a window resize), leaving the scene sized for the
+		// old height. Watching the scene's own box catches every case.
+		if (window.ResizeObserver) {
+			new ResizeObserver(scheduleRender).observe($("scene-svg"));
+		}
 		// mobile browsers can settle their post-rotation layout a beat
 		// after "resize" already fired, so re-check shortly after too
 		window.addEventListener("orientationchange", function () {
@@ -2464,6 +2473,12 @@
 		});
 
 		render();
+		// Standalone (the Android app, or the page opened directly) follows the
+		// device language; embedded in the website the parent page chooses it
+		// through the "photosim-language" message instead.
+		if (window.parent === window && /^ru\b/i.test(navigator.language || "")) {
+			setLanguage("ru");
+		}
 	}
 
 	init();

@@ -304,7 +304,7 @@
      panel with just the two sliders that get touched often (focal,
      aperture). Subject distance is drag-only here (see the .subj-drag
      band in the scene itself), so its slider is hidden entirely. */
-  @media (orientation:landscape) and (hover:none) and (pointer:coarse){
+  @media (orientation:landscape){
     body{ padding:0; }
     .panel{
       width:100vw;
@@ -511,4 +511,7 @@
     .hud-sliders .tickline{ display:none; }
 
     #scene-svg .scene-label{ display:none; }
+    /* the 10 m end-of-scale mark sits where the Close button is — nudge it
+       clear (SVG user units, not screen px) */
+    #scene-svg .max-mark{ transform:translateY(30px); }
   }

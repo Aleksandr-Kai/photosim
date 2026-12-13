@@ -10,3 +10,9 @@ local.properties
 
 # APKs are distributed via GitHub Releases, not committed
 *.apk
+
+# signing secrets: never commit
+keystore.properties
+*.jks
+*.keystore
+*.aab

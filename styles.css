@@ -511,4 +511,7 @@
     .hud-sliders .tickline{ display:none; }
 
     #scene-svg .scene-label{ display:none; }
+    /* the 10 m end-of-scale mark sits where the Close button is — nudge it
+       clear (SVG user units, not screen px) */
+    #scene-svg .max-mark{ transform:translateY(30px); }
   }
