@@ -2,6 +2,8 @@ https://aleksandr-kai.github.io/photosim/
 https://aleksandr-kai.github.io/photosim/ru/
 https://aleksandr-kai.github.io/photosim/lenses/
 https://aleksandr-kai.github.io/photosim/ru/lenses/
+https://aleksandr-kai.github.io/photosim/privacy/
+https://aleksandr-kai.github.io/photosim/ru/privacy/
 https://aleksandr-kai.github.io/photosim/lenses/rf16/
 https://aleksandr-kai.github.io/photosim/ru/lenses/rf16/
 https://aleksandr-kai.github.io/photosim/lenses/rf24/

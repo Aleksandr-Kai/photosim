@@ -122,7 +122,7 @@
 				gap: 0.2rem;
 				padding: 0.2rem;
 				background: rgba(255, 255, 255, 0.05);
-				border: 1px solid rgba(255, 255, 255, 0.14);
+				border: 1px solid var(--border);
 				border-radius: 999px;
 				backdrop-filter: blur(6px);
 			}
@@ -143,7 +143,7 @@
 				border-radius: 999px;
 				padding: 0.38rem 0.7rem;
 				background: transparent;
-				color: rgba(234, 231, 224, 0.75);
+				color: var(--text-dim);
 				font: inherit;
 				font-size: 0.76rem;
 				font-weight: 600;
@@ -362,6 +362,56 @@
 			footer a:hover {
 				text-decoration: underline;
 			}
+			@media (max-width: 720px) {
+				.wrap {
+					padding-top: 4rem;
+				}
+			}
+			@media (max-width: 1280px) {
+				.hero-showcase {
+					grid-template-columns: minmax(0, 44rem);
+					justify-content: center;
+					width: min(100%, 44rem);
+					margin: 0 auto 2.5rem;
+				}
+				header.hero {
+					grid-template-columns: 1fr;
+					justify-items: center;
+					text-align: center;
+					padding: 1.4rem 1.1rem;
+				}
+				header.hero .hero-icon,
+				header.hero .hero-copy,
+				header.hero .cta-wrap {
+					grid-column: 1;
+					grid-row: auto;
+				}
+				header.hero .hero-copy {
+					align-items: center;
+					text-align: center;
+				}
+				header.hero p.tagline {
+					max-width: none;
+				}
+				header.hero .cta-wrap {
+					align-items: center;
+					justify-self: center;
+					width: 100%;
+				}
+				.cta {
+					justify-content: center;
+					width: 100%;
+					max-width: 22rem;
+				}
+				.cta-meta {
+					white-space: normal;
+					text-align: center;
+				}
+				.lang-switch {
+					top: 1rem;
+					left: 1rem;
+				}
+			}
 		
 .lang-switch a.lang-tab{ text-decoration:none; display:inline-block; }
 article{ max-width:56rem; margin:0 auto; }
@@ -424,6 +474,7 @@ details p{ margin:.6rem 0 0; }
 </article>
 <footer>
 <span>Автор <a href="https://t.me/aleksandr_kai" target="_blank" rel="noopener noreferrer">@aleksandr_kai</a> в Telegram</span>
+<a href="../../../ru/privacy/">Политика конфиденциальности</a>
 <a href="https://github.com/Aleksandr-Kai/photosim" target="_blank" rel="noopener noreferrer">Исходный код на GitHub</a>
 </footer>
 </div>

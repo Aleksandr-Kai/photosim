@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Политика конфиденциальности PhotoSim | PhotoSim</title>
+<meta name="description" content="PhotoSim не собирает, не передаёт и не продаёт личные данные. Android-приложение работает полностью офлайн и не имеет доступа в интернет." />
+<link rel="canonical" href="https://aleksandr-kai.github.io/photosim/ru/privacy/" />
+<link rel="alternate" hreflang="en" href="https://aleksandr-kai.github.io/photosim/privacy/" />
+<link rel="alternate" hreflang="ru" href="https://aleksandr-kai.github.io/photosim/ru/privacy/" />
+<link rel="alternate" hreflang="x-default" href="https://aleksandr-kai.github.io/photosim/privacy/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ru_RU" />
+<meta property="og:site_name" content="PhotoSim" />
+<meta property="og:url" content="https://aleksandr-kai.github.io/photosim/ru/privacy/" />
+<meta property="og:title" content="Политика конфиденциальности PhotoSim | PhotoSim" />
+<meta property="og:description" content="PhotoSim не собирает, не передаёт и не продаёт личные данные. Android-приложение работает полностью офлайн и не имеет доступа в интернет." />
+<meta property="og:image" content="https://aleksandr-kai.github.io/photosim/assets/app-preview.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+<style>
+			:root {
+				--bg: #e9edec;
+				--surface: #ffffff;
+				--surface-2: #dde3e1;
+				--border: #c3cbc8;
+				--text: #182220;
+				--text-dim: #5c6663;
+				--accent: #b0560e;
+				--accent-ink: #ffffff;
+				--accent-soft: #f0d9c2;
+				--band: #b3241f;
+				--shadow:
+					0 1px 2px rgba(20, 30, 28, 0.06),
+					0 16px 40px -20px rgba(20, 30, 28, 0.25);
+			}
+			@media (prefers-color-scheme: dark) {
+				:root {
+					--bg: #15181a;
+					--surface: #202426;
+					--surface-2: #2a2f31;
+					--border: #3c4144;
+					--text: #eae7e0;
+					--text-dim: #9ba09f;
+					--accent: #e8912f;
+					--accent-ink: #1a1204;
+					--accent-soft: rgba(232, 145, 47, 0.16);
+					--band: #ff6b5e;
+					--shadow:
+						0 1px 2px rgba(0, 0, 0, 0.3), 0 20px 50px -20px rgba(0, 0, 0, 0.6);
+				}
+			}
+			* {
+				box-sizing: border-box;
+			}
+			html {
+				font-size: clamp(15px, 13px + 0.4vw, 18px);
+			}
+			body {
+				margin: 0;
+				background: var(--bg);
+				color: var(--text);
+				font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+				-webkit-font-smoothing: antialiased;
+			}
+			.num {
+				font-family: "IBM Plex Mono", ui-monospace, monospace;
+				font-variant-numeric: tabular-nums;
+			}
+			a {
+				color: inherit;
+			}
+
+			.wrap {
+				position: relative;
+				width: min(100%, 100vw);
+				max-width: none;
+				margin: 0 auto;
+				padding: 3.5rem clamp(1.5rem, 3.5vw, 4rem) 4rem;
+			}
+			.hero-showcase {
+				display: grid;
+				grid-template-columns: minmax(0, 44rem) minmax(0, 26.5rem);
+				align-items: center;
+				gap: 0.75rem;
+				width: min(100%, 71.5rem);
+				margin: 0 0 2.5rem auto;
+			}
+
+			header.hero {
+				display: grid;
+				grid-template-columns: auto minmax(0, 1fr) auto;
+				align-items: center;
+				column-gap: 1.25rem;
+				row-gap: 0.75rem;
+				width: 100%;
+				margin: 0;
+				padding: 1.2rem 1.3rem 1.25rem;
+				background: rgba(32, 36, 38, 0.88);
+				border: 1px solid rgba(255, 255, 255, 0.08);
+				border-radius: 1.125rem;
+				box-shadow: 0 18px 40px -28px rgba(0, 0, 0, 0.18);
+			}
+			.app-preview {
+				display: block;
+				width: 100%;
+				height: auto;
+				aspect-ratio: 1280 / 558;
+				object-fit: cover;
+				border-radius: 0.75rem;
+				box-shadow: var(--shadow);
+			}
+			.lang-switch {
+				position: absolute;
+				top: 3.5rem;
+				left: clamp(1.5rem, 6vw, 5.5rem);
+				display: inline-flex;
+				align-items: center;
+				gap: 0.2rem;
+				padding: 0.2rem;
+				background: rgba(255, 255, 255, 0.05);
+				border: 1px solid var(--border);
+				border-radius: 999px;
+				backdrop-filter: blur(6px);
+			}
+			@media (max-width: 960px) {
+				.hero-showcase {
+					grid-template-columns: minmax(0, 44rem);
+					justify-content: center;
+					width: min(100%, 44rem);
+					margin: 0 auto 2.5rem;
+				}
+				.lang-switch {
+					top: 0.75rem;
+				}
+			}
+			.lang-tab {
+				appearance: none;
+				border: 0;
+				border-radius: 999px;
+				padding: 0.38rem 0.7rem;
+				background: transparent;
+				color: var(--text-dim);
+				font: inherit;
+				font-size: 0.76rem;
+				font-weight: 600;
+				letter-spacing: 0.04em;
+				text-transform: uppercase;
+				cursor: pointer;
+				transition:
+					background 0.15s ease,
+					color 0.15s ease,
+					transform 0.15s ease;
+			}
+			.lang-tab:hover {
+				transform: translateY(-1px);
+			}
+			.lang-tab.is-active {
+				background: #f4f1ec;
+				color: #1a1204;
+				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+			}
+			header.hero .hero-icon {
+				width: 5.5rem;
+				height: 5.5rem;
+				border-radius: 1.375rem;
+				box-shadow: var(--shadow);
+				grid-column: 1;
+				grid-row: 1 / span 2;
+			}
+			header.hero .hero-copy {
+				display: flex;
+				flex-direction: column;
+				align-items: flex-start;
+				text-align: left;
+				gap: 0.4rem;
+				grid-column: 2;
+				grid-row: 1;
+			}
+			header.hero h1 {
+				font-size: 2.1rem;
+				font-weight: 700;
+				letter-spacing: -0.01em;
+				margin: 0;
+				color: var(--text);
+			}
+			header.hero p.tagline {
+				margin: 0;
+				font-size: 1.05rem;
+				color: var(--text-dim);
+				max-width: 30rem;
+			}
+			header.hero .cta-wrap {
+				display: flex;
+				flex-direction: column;
+				align-items: flex-start;
+				gap: 0.6rem;
+				grid-column: 3;
+				grid-row: 1 / span 2;
+				justify-self: start;
+				align-self: center;
+				margin-top: 0;
+			}
+
+			.cta {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.6rem;
+				margin-top: 0;
+				padding: 0.95rem 1.75rem;
+				border-radius: 0.875rem;
+				background: var(--accent);
+				color: var(--accent-ink);
+				font-weight: 600;
+				font-size: 1.05rem;
+				text-decoration: none;
+				box-shadow: var(--shadow);
+				transition: transform 0.15s ease;
+			}
+			.cta:hover {
+				transform: translateY(-1px);
+			}
+			.cta svg {
+				flex: 0 0 auto;
+			}
+			.cta-meta {
+				margin-top: 0;
+				font-size: 0.8rem;
+				color: var(--text-dim);
+				white-space: nowrap;
+			}
+
+			.page-embed {
+				display: block;
+				width: 100%;
+				max-width: none;
+				height: 1280px;
+				border: 0;
+				border-radius: 1.125rem;
+				background: var(--surface);
+				box-shadow: var(--shadow);
+				margin: 0 auto 2.75rem;
+				scrollbar-width: none;
+				overflow: hidden;
+			}
+			.page-embed::-webkit-scrollbar {
+				display: none;
+			}
+
+			section {
+				margin-bottom: 2.75rem;
+			}
+			section h2 {
+				font-size: 1.3rem;
+				font-weight: 700;
+				margin: 0 0 0.9rem;
+				letter-spacing: -0.005em;
+			}
+			section p {
+				color: var(--text-dim);
+				line-height: 1.6;
+				margin: 0 0 0.75rem;
+			}
+
+			.features {
+				list-style: none;
+				padding: 0;
+				margin: 0;
+				display: grid;
+				grid-template-columns: repeat(2, 1fr);
+				gap: 0.75rem;
+			}
+			.features li {
+				background: var(--surface);
+				border: 1px solid var(--border);
+				border-radius: 0.75rem;
+				padding: 0.9rem 1rem;
+				font-size: 0.88rem;
+				line-height: 1.45;
+			}
+			.features li strong {
+				display: block;
+				margin-bottom: 0.2rem;
+			}
+			@media (max-width: 520px) {
+				.features {
+					grid-template-columns: 1fr;
+				}
+			}
+
+			.steps {
+				counter-reset: step;
+				list-style: none;
+				padding: 0;
+				margin: 0;
+				display: flex;
+				flex-direction: column;
+				gap: 0.75rem;
+			}
+			.steps li {
+				counter-increment: step;
+				display: flex;
+				gap: 0.9rem;
+				align-items: flex-start;
+				background: var(--surface);
+				border: 1px solid var(--border);
+				border-radius: 0.75rem;
+				padding: 0.9rem 1rem;
+			}
+			.steps li::before {
+				content: counter(step);
+				flex: 0 0 auto;
+				width: 1.6rem;
+				height: 1.6rem;
+				border-radius: 50%;
+				background: var(--accent-soft);
+				color: var(--accent);
+				font-weight: 700;
+				font-size: 0.85rem;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+			}
+			.steps li p {
+				margin: 0;
+				color: var(--text);
+				line-height: 1.5;
+			}
+			.steps li .note {
+				display: block;
+				margin-top: 0.2rem;
+				color: var(--text-dim);
+				font-size: 0.85rem;
+			}
+
+			.note-box {
+				background: var(--accent-soft);
+				border-radius: 0.75rem;
+				padding: 0.9rem 1rem;
+				font-size: 0.85rem;
+				color: var(--text);
+				line-height: 1.5;
+			}
+
+			footer {
+				border-top: 1px solid var(--border);
+				padding-top: 1.5rem;
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: space-between;
+				gap: 0.75rem;
+				font-size: 0.85rem;
+				color: var(--text-dim);
+			}
+			footer a {
+				color: var(--text);
+				text-decoration: none;
+			}
+			footer a:hover {
+				text-decoration: underline;
+			}
+			@media (max-width: 720px) {
+				.wrap {
+					padding-top: 4rem;
+				}
+			}
+			@media (max-width: 1280px) {
+				.hero-showcase {
+					grid-template-columns: minmax(0, 44rem);
+					justify-content: center;
+					width: min(100%, 44rem);
+					margin: 0 auto 2.5rem;
+				}
+				header.hero {
+					grid-template-columns: 1fr;
+					justify-items: center;
+					text-align: center;
+					padding: 1.4rem 1.1rem;
+				}
+				header.hero .hero-icon,
+				header.hero .hero-copy,
+				header.hero .cta-wrap {
+					grid-column: 1;
+					grid-row: auto;
+				}
+				header.hero .hero-copy {
+					align-items: center;
+					text-align: center;
+				}
+				header.hero p.tagline {
+					max-width: none;
+				}
+				header.hero .cta-wrap {
+					align-items: center;
+					justify-self: center;
+					width: 100%;
+				}
+				.cta {
+					justify-content: center;
+					width: 100%;
+					max-width: 22rem;
+				}
+				.cta-meta {
+					white-space: normal;
+					text-align: center;
+				}
+				.lang-switch {
+					top: 1rem;
+					left: 1rem;
+				}
+			}
+		
+.lang-switch a.lang-tab{ text-decoration:none; display:inline-block; }
+article{ max-width:56rem; margin:0 auto; }
+article h2{ font-size:1.4rem; margin:2.2rem 0 .8rem; }
+article h3{ font-size:1.1rem; margin:1.4rem 0 .5rem; color:var(--text); }
+article p, article li{ color:var(--text-dim); line-height:1.7; }
+article ul, article ol{ padding-left:1.3rem; }
+.crumbs{ max-width:56rem; margin:0 auto 1rem; padding-top:2.6rem; font-size:.85rem; color:var(--text-dim); }
+.crumbs a{ color:var(--text-dim); }
+.hero-simple{ max-width:56rem; margin:0 auto 1.5rem; }
+.hero-simple h1{ font-size:1.9rem; line-height:1.25; margin:.2rem 0 .6rem; }
+.hero-simple p{ color:var(--text-dim); line-height:1.65; margin:0 0 .6rem; }
+.page-embed{ height:1280px; margin-bottom:1.5rem; }
+.table-wrap{ overflow-x:auto; margin-bottom:1rem; }
+table.dof{ width:100%; border-collapse:collapse; font-size:.85rem; background:var(--surface); border:1px solid var(--border); border-radius:.5rem; }
+table.dof th, table.dof td{ padding:.5rem .7rem; border-bottom:1px solid var(--border); text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+table.dof th:first-child, table.dof td:first-child{ text-align:left; position:sticky; left:0; background:var(--surface); }
+table.dof thead th{ color:var(--text); font-weight:600; }
+table.dof td{ color:var(--text-dim); }
+.facts li strong{ color:var(--text); }
+details{ background:var(--surface); border:1px solid var(--border); border-radius:.75rem; padding:.8rem 1rem; margin-bottom:.6rem; }
+details summary{ cursor:pointer; font-weight:600; color:var(--text); }
+details p{ margin:.6rem 0 0; }
+.chips{ list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:.5rem; }
+.chips a{ display:inline-block; padding:.4rem .75rem; border:1px solid var(--border); border-radius:999px; background:var(--surface); color:var(--text); text-decoration:none; font-size:.85rem; }
+.chips a:hover{ border-color:var(--accent); }
+.cta-row{ margin:1rem 0 1.5rem; }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<div class="lang-switch" aria-label="Выбор языка">
+	<a class="lang-tab" href="../../privacy/" hreflang="en" lang="en">EN</a>
+	<a class="lang-tab is-active" href="./" hreflang="ru" lang="ru" aria-current="page">RU</a>
+</div>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../ru/">PhotoSim</a> › Политика конфиденциальности PhotoSim</nav>
+<header class="hero-simple"><h1>Политика конфиденциальности PhotoSim</h1><p>Дата последнего обновления: 13 декабря 2026</p></header>
+<article>
+<h2>Коротко</h2>
+<p>PhotoSim не собирает, не передаёт, не раскрывает и не продаёт никакие личные данные. В приложении и на этом сайте нет учётных записей, рекламы, аналитики и сторонних средств отслеживания.</p>
+<h2>Android-приложение</h2>
+<ul>
+<li>Приложение работает <strong>полностью офлайн</strong>. Оно не запрашивает разрешение на доступ в интернет (и вообще никаких разрешений), поэтому технически не может никуда отправлять данные.</li>
+<li>В нём нет рекламы, аналитики, отправки отчётов о сбоях и других сторонних SDK.</li>
+<li>Единственное, что приложение хранит, — ваши <strong>последние настройки</strong> (выбранные объектив, матрица и объект, фокусное расстояние, диафрагма, расстояние и положение камеры), чтобы восстановить их при следующем запуске. Они лежат в закрытом хранилище приложения на вашем устройстве и никуда не передаются. При удалении приложения или очистке его данных они стираются.</li>
+<li>Ссылка на Telegram автора открывается в вашем браузере или в приложении Telegram; у этих сервисов своя политика конфиденциальности.</li>
+</ul>
+<h2>Этот сайт</h2>
+<ul>
+<li>Сайт (aleksandr-kai.github.io/photosim) размещён на GitHub Pages. Как хостинг-провайдер, GitHub может обрабатывать технические данные, например ваш IP-адрес, при посещении; см. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Заявление о конфиденциальности GitHub</a>.</li>
+<li>Страницы загружают шрифт IBM Plex из Google Fonts, поэтому при открытии страницы ваш IP-адрес передаётся Google; см. <a href="https://policies.google.com/privacy?hl=ru" target="_blank" rel="noopener noreferrer">Политику конфиденциальности Google</a>.</li>
+<li>Сайт не устанавливает cookie, не имеет учётных записей и не использует аналитику.</li>
+</ul>
+<h2>Дети</h2>
+<p>PhotoSim не предназначен для детей и не собирает информацию ни о ком, включая детей.</p>
+<h2>Ваши данные и выбор</h2>
+<p>Поскольку личные данные не собираются, у разработчика нет ничего, что можно было бы запросить, исправить или удалить. Настройки, сохранённые на вашем устройстве, можно удалить в любой момент, очистив данные приложения в настройках Android или удалив приложение.</p>
+<h2>Изменения политики</h2>
+<p>Если политика изменится, новая версия будет опубликована на этой странице с обновлённой датой.</p>
+<h2>Контакты</h2>
+<p>Aleksandr Kai — Telegram <a href="https://t.me/aleksandr_kai" target="_blank" rel="noopener noreferrer">@aleksandr_kai</a> или обращение на <a href="https://github.com/Aleksandr-Kai/photosim/issues" target="_blank" rel="noopener noreferrer">github.com/Aleksandr-Kai/photosim/issues</a>.</p>
+</article>
+<footer>
+<span>Автор <a href="https://t.me/aleksandr_kai" target="_blank" rel="noopener noreferrer">@aleksandr_kai</a> в Telegram</span>
+<a href="../../ru/privacy/">Политика конфиденциальности</a>
+<a href="https://github.com/Aleksandr-Kai/photosim" target="_blank" rel="noopener noreferrer">Исходный код на GitHub</a>
+</footer>
+</div>
+<script>(function(){var s=!1;try{"#nocount"===location.hash&&localStorage.setItem("no-count","1");"#count"===location.hash&&localStorage.removeItem("no-count");s="1"===localStorage.getItem("no-count")}catch(e){}if(s||/^(localhost|127\.0\.0\.1|)$/.test(location.hostname))return;var g=document.createElement("script");g.async=!0;g.src="https://gc.zgo.at/count.js";g.setAttribute("data-goatcounter","https://aleksandr-kai-photosim.goatcounter.com/count");document.head.appendChild(g)})();</script>
+</body>
+</html>

@@ -141,6 +141,7 @@ const T = {
 		author: "Made by",
 		onTg: "on Telegram",
 		source: "Source on GitHub",
+		privacy: "Privacy policy",
 	},
 	ru: {
 		htmlLang: "ru",
@@ -163,6 +164,7 @@ const T = {
 		author: "Автор",
 		onTg: "в Telegram",
 		source: "Исходный код на GitHub",
+		privacy: "Политика конфиденциальности",
 	},
 };
 
@@ -204,10 +206,12 @@ ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</sc
 <div class="wrap">`;
 }
 
-function foot(lang) {
+function foot(lang, root) {
 	const t = T[lang];
+	const privacy = `${root}${lang === "ru" ? "ru/" : ""}privacy/`;
 	return `<footer>
 <span>${t.author} <a href="https://t.me/aleksandr_kai" target="_blank" rel="noopener noreferrer">@aleksandr_kai</a> ${t.onTg}</span>
+<a href="${privacy}">${t.privacy}</a>
 <a href="https://github.com/Aleksandr-Kai/photosim" target="_blank" rel="noopener noreferrer">${t.source}</a>
 </footer>
 </div>
@@ -398,7 +402,7 @@ ${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 <ul class="chips">${siblings.map((x) => `<li><a href="../${x.id}/">${esc(fullName(x))}</a></li>`).join("")}<li><a href="../">${t.browse} →</a></li></ul>
 </article>
 ` +
-		foot(lang)
+		foot(lang, root)
 	);
 }
 
@@ -466,7 +470,87 @@ ${groups
 	.join("\n")}
 </article>
 ` +
-		foot(lang)
+		foot(lang, root)
+	);
+}
+
+// ---------- privacy policy ----------
+const POLICY_DATE = { en: "13 December 2026", ru: "13 декабря 2026" };
+const POLICY = {
+	en: {
+		title: "PhotoSim Privacy Policy",
+		desc: "PhotoSim does not collect, share or sell any personal data. The Android app works fully offline and has no internet access.",
+		h1: "PhotoSim Privacy Policy",
+		sections: [
+			["In short", "<p>PhotoSim does not collect, transmit, share or sell any personal data. There are no accounts, no ads, no analytics and no third-party tracking code in the app or on this website.</p>"],
+			["The Android app", `<ul>
+<li>The app works <strong>fully offline</strong>. It does not request the internet permission (or any other permission), so it technically cannot send data anywhere.</li>
+<li>It contains no advertising, analytics, crash-reporting or other third-party SDKs.</li>
+<li>The only thing it stores is your <strong>last settings</strong> (selected lens, sensor and subject, focal length, aperture, distance and camera position) so they are restored the next time you open the app. This stays in the app's private storage on your device and never leaves it. Uninstalling the app or clearing its data deletes it.</li>
+<li>Tapping the author's Telegram link opens it in your browser or Telegram app; those services have their own privacy policies.</li>
+</ul>`],
+			["This website", `<ul>
+<li>The website (aleksandr-kai.github.io/photosim) is hosted on GitHub Pages. As the host, GitHub may process technical data such as your IP address when you visit; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a>.</li>
+<li>Pages load the IBM Plex typeface from Google Fonts, which means your IP address is sent to Google when a page opens; see the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</li>
+<li>The website sets no cookies, has no accounts and uses no analytics.</li>
+</ul>`],
+			["Children", "<p>PhotoSim is not directed at children and collects no information from anyone, including children.</p>"],
+			["Your data and your choices", "<p>Because no personal data is collected, there is nothing for the developer to access, correct or delete. The settings stored on your device can be removed at any time by clearing the app's data in Android settings or uninstalling it.</p>"],
+			["Changes to this policy", "<p>If this policy changes, the new version will be published on this page with an updated date.</p>"],
+			["Contact", `<p>Aleksandr Kai — Telegram <a href="https://t.me/aleksandr_kai" target="_blank" rel="noopener noreferrer">@aleksandr_kai</a>, or open an issue at <a href="https://github.com/Aleksandr-Kai/photosim/issues" target="_blank" rel="noopener noreferrer">github.com/Aleksandr-Kai/photosim/issues</a>.</p>`],
+		],
+		updated: "Last updated:",
+	},
+	ru: {
+		title: "Политика конфиденциальности PhotoSim",
+		desc: "PhotoSim не собирает, не передаёт и не продаёт личные данные. Android-приложение работает полностью офлайн и не имеет доступа в интернет.",
+		h1: "Политика конфиденциальности PhotoSim",
+		sections: [
+			["Коротко", "<p>PhotoSim не собирает, не передаёт, не раскрывает и не продаёт никакие личные данные. В приложении и на этом сайте нет учётных записей, рекламы, аналитики и сторонних средств отслеживания.</p>"],
+			["Android-приложение", `<ul>
+<li>Приложение работает <strong>полностью офлайн</strong>. Оно не запрашивает разрешение на доступ в интернет (и вообще никаких разрешений), поэтому технически не может никуда отправлять данные.</li>
+<li>В нём нет рекламы, аналитики, отправки отчётов о сбоях и других сторонних SDK.</li>
+<li>Единственное, что приложение хранит, — ваши <strong>последние настройки</strong> (выбранные объектив, матрица и объект, фокусное расстояние, диафрагма, расстояние и положение камеры), чтобы восстановить их при следующем запуске. Они лежат в закрытом хранилище приложения на вашем устройстве и никуда не передаются. При удалении приложения или очистке его данных они стираются.</li>
+<li>Ссылка на Telegram автора открывается в вашем браузере или в приложении Telegram; у этих сервисов своя политика конфиденциальности.</li>
+</ul>`],
+			["Этот сайт", `<ul>
+<li>Сайт (aleksandr-kai.github.io/photosim) размещён на GitHub Pages. Как хостинг-провайдер, GitHub может обрабатывать технические данные, например ваш IP-адрес, при посещении; см. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Заявление о конфиденциальности GitHub</a>.</li>
+<li>Страницы загружают шрифт IBM Plex из Google Fonts, поэтому при открытии страницы ваш IP-адрес передаётся Google; см. <a href="https://policies.google.com/privacy?hl=ru" target="_blank" rel="noopener noreferrer">Политику конфиденциальности Google</a>.</li>
+<li>Сайт не устанавливает cookie, не имеет учётных записей и не использует аналитику.</li>
+</ul>`],
+			["Дети", "<p>PhotoSim не предназначен для детей и не собирает информацию ни о ком, включая детей.</p>"],
+			["Ваши данные и выбор", "<p>Поскольку личные данные не собираются, у разработчика нет ничего, что можно было бы запросить, исправить или удалить. Настройки, сохранённые на вашем устройстве, можно удалить в любой момент, очистив данные приложения в настройках Android или удалив приложение.</p>"],
+			["Изменения политики", "<p>Если политика изменится, новая версия будет опубликована на этой странице с обновлённой датой.</p>"],
+			["Контакты", `<p>Aleksandr Kai — Telegram <a href="https://t.me/aleksandr_kai" target="_blank" rel="noopener noreferrer">@aleksandr_kai</a> или обращение на <a href="https://github.com/Aleksandr-Kai/photosim/issues" target="_blank" rel="noopener noreferrer">github.com/Aleksandr-Kai/photosim/issues</a>.</p>`],
+		],
+		updated: "Дата последнего обновления:",
+	},
+};
+const privacyUrl = (lang) => `${SITE}${lang === "ru" ? "/ru" : ""}/privacy/`;
+function privacyPage(lang) {
+	const t = T[lang];
+	const c = POLICY[lang];
+	const root = lang === "ru" ? "../../" : "../";
+	return (
+		head({
+			lang,
+			title: `${c.title} | PhotoSim`,
+			desc: c.desc,
+			canonical: privacyUrl(lang),
+			altEn: privacyUrl("en"),
+			altRu: privacyUrl("ru"),
+			root,
+			jsonld: [],
+		}) +
+		`
+${langSwitch(lang, lang === "en" ? "./" : "../../privacy/", lang === "ru" ? "./" : "../ru/privacy/")}
+<nav class="crumbs" aria-label="Breadcrumb"><a href="${lang === "ru" ? root + "ru/" : root}">PhotoSim</a> › ${esc(c.title)}</nav>
+<header class="hero-simple"><h1>${esc(c.h1)}</h1><p>${c.updated} ${POLICY_DATE[lang]}</p></header>
+<article>
+${c.sections.map(([h, body]) => `<h2>${h}</h2>\n${body}`).join("\n")}
+</article>
+` +
+		foot(lang, root)
 	);
 }
 
@@ -477,6 +561,7 @@ function write(rel, content) {
 	fs.writeFileSync(file, content);
 }
 for (const lang of ["en", "ru"]) {
+	write(`${lang === "ru" ? "ru/" : ""}privacy/index.html`, privacyPage(lang));
 	const base = lang === "ru" ? "ru/lenses" : "lenses";
 	write(`${base}/index.html`, hubPage(lang));
 	for (const l of LENSES) write(`${base}/${l.id}/index.html`, lensPage(l, lang));
@@ -490,6 +575,8 @@ const entries = [
 	[homeUrl("ru"), homeUrl("en"), "1.0"],
 	[hubUrl("en"), hubUrl("ru"), "0.8"],
 	[hubUrl("ru"), hubUrl("en"), "0.8"],
+	[privacyUrl("en"), privacyUrl("ru"), "0.3"],
+	[privacyUrl("ru"), privacyUrl("en"), "0.3"],
 ];
 for (const l of LENSES) {
 	entries.push([lensUrl(l, "en"), lensUrl(l, "ru"), "0.6"]);
