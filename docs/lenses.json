@@ -1,6 +1,6 @@
 {
  "format": 1,
- "version": 1,
+ "version": 2,
  "lenses": [
   {
    "id": "rf16",
@@ -1023,6 +1023,17 @@
    "wMin": 1.4,
    "wMax": 1.4,
    "narrow": 16,
+   "sensorId": "apsc"
+  },
+  {
+   "id": "sig1018",
+   "name": "Sigma 10-18mm F2.8 DC DN Contemporary",
+   "group": "Third-Party (Various Mounts)",
+   "minF": 10,
+   "maxF": 18,
+   "wMin": 2.8,
+   "wMax": 2.8,
+   "narrow": 22,
    "sensorId": "apsc"
   },
   {
