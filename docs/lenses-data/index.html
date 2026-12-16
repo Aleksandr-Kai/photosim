@@ -447,7 +447,7 @@ details p{ margin:.6rem 0 0; }
 <div class="wrap">
 <header class="hero-simple" style="padding-top:2.6rem"><h1>Lens list for the PhotoSim app</h1><p>Latest list: <strong>version 1</strong>, 112 lenses. In the app open the gear button, tap "Choose file…" and pick the downloaded file, or copy the text below and use "Paste from clipboard".</p></header>
 <article>
-<p class="cta-row"><a class="cta" href="../lenses.json" download="photosim-lenses.json">Download lens list</a> <button type="button" id="copy-list" class="cta" style="cursor:pointer;font:inherit;background:var(--surface);color:var(--text);border:1px solid var(--border)">Copy list text</button> <span id="copy-state" role="status"></span></p>
+<p class="cta-row" style="display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem"><a class="cta" href="../lenses.json" download="photosim-lenses.json">Download lens list</a> <button type="button" id="copy-list" class="cta" style="cursor:pointer;font:inherit;background:var(--surface);color:var(--text);border:1px solid var(--border)">Copy list text</button> <span id="copy-state" role="status"></span></p>
 <p>Only needed to get lenses added after your app version was released. Nothing is sent from the app: you move the file yourself.</p>
 </article>
 <script>document.getElementById("copy-list").addEventListener("click",function(){var s=document.getElementById("copy-state");fetch("../lenses.json").then(function(r){return r.text()}).then(function(t){return navigator.clipboard.writeText(t)}).then(function(){s.textContent="Copied"}).catch(function(){s.textContent="Couldn't copy. Use the download button instead."})});</script>
