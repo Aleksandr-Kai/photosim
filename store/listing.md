@@ -31,6 +31,7 @@ WHAT YOU GET
 • Honest scale: the camera, the subject and a fixed 10 m ruler are drawn in proportion
 • Four subjects to test with: a person, a dog, a tree and a rose on a table, plus optional park and street backdrops
 • Realistic blur: everything outside the sharp zone inside the camera's view is progressively blurred
+• AF and MF: autofocus stays on the subject, manual focus lets you drag the focus plane anywhere in the scene
 • Drag to explore: move the camera along the ruler, raise or lower it
 • Remembers your last setup
 • Works completely offline, in English and Russian
@@ -45,11 +46,9 @@ PhotoSim is free. Source code and website: github.com/Aleksandr-Kai/photosim
 ### What's new
 
 ```
-• New subject: a dog (focus on the eyes)
-• Park and street backdrops
-• Out-of-focus areas in the camera's view are now blurred
-• The camera moves instead of the subject; distance is measured from the sensor
-• Subject and backdrop pickers right on the scene
+• AF / MF switch: in manual focus, drag the focus plane; it stays put when you move the camera
+• Smoother camera dragging on tablets
+• Cleaner scene layout and more space behind the subject
 ```
 
 ---
@@ -81,6 +80,7 @@ PhotoSim показывает, ещё до съёмки, какая часть �
 • Честный масштаб: камера, объект и фиксированная шкала 10 м нарисованы в пропорциях
 • Четыре объекта для проверки: человек, собака, дерево и роза на столике, а также фоны «парк» и «улица»
 • Реалистичное размытие: всё, что в кадре за пределами зоны резкости, плавно размывается
+• AF и MF: автофокус держится на объекте, а в ручном режиме плоскость фокуса можно перетащить в любое место сцены
 • Исследуйте перетаскиванием: двигайте камеру вдоль шкалы, поднимайте и опускайте её
 • Запоминает последние настройки
 • Работает полностью офлайн, на русском и английском
@@ -95,9 +95,7 @@ PhotoSim бесплатен. Исходный код и сайт: github.com/Ale
 ### What's new
 
 ```
-• Новый объект: собака (фокус на глазах)
-• Фоны «парк» и «улица»
-• Области вне зоны резкости в кадре теперь размываются
-• Двигается камера, а не объект; расстояние считается от матрицы
-• Выбор объекта и фона прямо на сцене
+• Переключатель AF / MF: в ручном фокусе плоскость фокуса перетаскивается и остаётся на месте при движении камеры
+• Плавнее перетаскивание камеры на планшетах
+• Аккуратнее расположение панелей и больше места за объектом
 ```

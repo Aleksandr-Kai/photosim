@@ -2,7 +2,7 @@
 
 **Website:** https://aleksandr-kai.github.io/photosim/ ·
 **Русская версия:** https://aleksandr-kai.github.io/photosim/ru/ ·
-**Android APK:** [download v1.2.0](https://github.com/Aleksandr-Kai/photosim/releases/download/v1.2.0/PhotoSim.apk)
+**Android APK:** [download v1.3.0](https://github.com/Aleksandr-Kai/photosim/releases/download/v1.3.0/PhotoSim.apk)
 
 PhotoSim is a free depth of field (DoF) calculator that draws the result to scale:
 pick a real lens and sensor, set focal length, aperture and subject distance, and see

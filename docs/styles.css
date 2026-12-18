@@ -19,6 +19,7 @@
     --floor-fill:#b7c2bc;
     --floor-line:#93a19b;
     --overlay-bg:rgba(255,255,255,0.86);
+    --panel-bg:rgba(255,255,255,0.62);
     --overlay-border:rgba(20,30,28,0.08);
     --panel-overlay-bg:rgba(255,255,255,0.12);
     --panel-overlay-border:rgba(20,30,28,0.10);
@@ -46,6 +47,7 @@
       --floor-fill:#1c2022;
       --floor-line:#2b3032;
       --overlay-bg:rgba(21,24,26,0.82);
+    --panel-bg:rgba(21,24,26,0.6);
       --overlay-border:rgba(255,255,255,0.08);
       --panel-overlay-bg:rgba(15,17,18,0.16);
       --panel-overlay-border:rgba(255,255,255,0.10);
@@ -73,6 +75,7 @@
     --floor-fill:#1c2022;
     --floor-line:#2b3032;
     --overlay-bg:rgba(21,24,26,0.82);
+    --panel-bg:rgba(21,24,26,0.6);
     --overlay-border:rgba(255,255,255,0.08);
     --panel-overlay-bg:rgba(15,17,18,0.16);
     --panel-overlay-border:rgba(255,255,255,0.10);
@@ -134,16 +137,22 @@
     position:relative;
     overflow:hidden;
   }
-  .subj-picker, .bg-picker{
+  .scene-top{
     position:absolute;
-    top:0.6rem;
-    left:50%;
-    transform:translateX(-50%);
+    top:1.4rem; left:1.4rem; right:1.4rem; /* inside the scene: the wrap pads it by 0.9rem */
+    display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:0.4rem;
+    pointer-events:none;
+    z-index:2;
+  }
+  .scene-top > *{ pointer-events:auto; }
+  .subj-picker, .bg-picker{
+    position:static;
     display:flex;
-    gap:0.25rem;
-    padding:0.25rem;
+    gap:0.15rem;
+    padding:0.2rem;
+    max-width:100%;
     border-radius:999px;
-    background:var(--overlay-bg);
+    background:var(--panel-bg);
     border:1px solid var(--overlay-border);
     box-shadow:var(--shadow);
     backdrop-filter:blur(12px);
@@ -151,32 +160,59 @@
     z-index:2;
   }
   /* sliders moved onto the scene by placeSliders() (script.js) */
-  .ruler-wrap > .hud-sliders{
+  .scene-top > .hud-sliders{
     position:absolute;
-    top:0.6rem;
-    left:calc(50% + 6.2rem);
-    width:min(15rem, calc(50% - 10.6rem));
+    top:0;
+    right:0.5rem;
+    width:clamp(12.5rem, calc(50% - 9.5rem), 20rem);
     display:flex;
     flex-direction:column;
-    gap:0.35rem;
-    padding:0.5rem 0.75rem 0.55rem;
-    border-radius:0.9rem;
-    background:var(--overlay-bg);
+    gap:0.3rem;
+    padding:0.4rem 0.65rem 0.45rem;
+    border-radius:0.8rem;
+    background:var(--panel-bg);
     border:1px solid var(--overlay-border);
     box-shadow:var(--shadow);
     backdrop-filter:blur(12px);
     -webkit-backdrop-filter:blur(12px);
     z-index:2;
   }
-  .ruler-wrap > .hud-sliders .field{ gap:0.2rem; }
-  .ruler-wrap > .hud-sliders .field-head{ font-size:0.72rem; }
-  .ruler-wrap > .hud-sliders .tickline{ display:none; }
-  .bg-picker{ left:auto; transform:none; right:calc(50% + 6.2rem); }
+  .scene-top > .hud-sliders .field{ gap:0.2rem; }
+  .scene-top > .hud-sliders .field-head{ font-size:0.72rem; }
+  .scene-top > .hud-sliders .tickline{ display:none; }
   .scene-bg{ opacity:0.5; pointer-events:none; }
+  .af-switch{
+    position:absolute;
+    left:1.4rem;
+    bottom:2.4rem;
+    display:flex;
+    padding:0.2rem;
+    gap:0.15rem;
+    border-radius:999px;
+    background:var(--panel-bg);
+    border:1px solid var(--overlay-border);
+    box-shadow:var(--shadow);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    z-index:2;
+  }
+  .af-btn{
+    font:600 0.72rem/1 "IBM Plex Mono", monospace;
+    letter-spacing:0.04em;
+    color:var(--text-dim);
+    background:transparent;
+    border:1.5px solid transparent;
+    border-radius:999px;
+    padding:0.4rem 0.6rem;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .af-btn[aria-pressed="true"]{ color:var(--text); border-color:var(--accent); background:var(--surface-3); }
+  .af-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:1px; }
   .subj-thumb, .bg-thumb{
-    width:2.5rem;
-    height:2.5rem;
-    padding:0.35rem;
+    width:2.1rem;
+    height:2.1rem;
+    padding:0.3rem;
     border-radius:50%;
     border:1.5px solid transparent;
     background:transparent;
@@ -471,11 +507,16 @@
     /* subject and background thumbnails form a row under the pills */
     .field-subject{ display:none; }
     .hud-strips{ display:flex; gap:0.5rem; order:2; align-items:center; }
+    .hud-strips .subj-picker, .hud-strips .bg-picker, .hud-strips .af-switch{
+      background:var(--overlay-bg);
+    }
     .hud-strips .subj-picker, .hud-strips .bg-picker{
       position:static;
       transform:none;
       display:flex;
     }
+    .hud-strips .af-switch{ position:static; }
+    .hud-strips .af-btn{ padding:0.5rem 0.65rem; }
     .hud-strips .subj-thumb, .hud-strips .bg-thumb{ width:2.2rem; height:2.2rem; padding:0.28rem; }
     .hud-strips .bg-thumb{ padding:0.18rem; }
     .panel{
@@ -762,3 +803,17 @@
 
     #scene-svg .scene-label{ display:none; }
   }
+
+/* no live backdrop blur on the panels while the scene underneath is being dragged */
+.is-dragging .subj-picker, .is-dragging .bg-picker, .is-dragging .af-switch,
+.is-dragging .hud-sliders, .is-dragging .app-actions *{
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+
+/* the scene is something to drag, not to select text or images from */
+.ruler-wrap, .ruler-wrap *{
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-user-drag:none;
+}
