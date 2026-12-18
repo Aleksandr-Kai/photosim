@@ -23,14 +23,15 @@ Depth of field calculator with real lenses and sensors. Works offline.
 ```
 PhotoSim shows you, before you press the shutter, how much of the scene will be sharp.
 
-Pick a real lens and camera sensor, set the focal length, aperture and distance to your subject, and see the zone of acceptable sharpness drawn to scale, with its near and far limits. Drag the subject or the camera right in the scene and watch the sharp zone change instantly.
+Pick a real lens and camera sensor, set the focal length, aperture and distance to your subject, and see the zone of acceptable sharpness drawn to scale, with its near and far limits. Drag the camera right in the scene and watch the sharp zone change instantly.
 
 WHAT YOU GET
 • 100+ real lenses: Canon RF and EF, Nikon Z, Sony E, Fujifilm X, Micro Four Thirds, Sigma and Tamron, each limited to its true focal-length and aperture range
-• 7 sensor sizes, from medium format and full frame to 1-inch, smartphone and webcam
+• 4 sensor sizes of interchangeable-lens cameras: medium format, full frame, APS-C and Micro Four Thirds
 • Honest scale: the camera, the subject and a fixed 10 m ruler are drawn in proportion
-• Three subjects to test with: a person, a tree and a rose on a table
-• Drag to explore: move the subject along the ruler, raise or lower the camera
+• Four subjects to test with: a person, a dog, a tree and a rose on a table, plus optional park and street backdrops
+• Realistic blur: everything outside the sharp zone inside the camera's view is progressively blurred
+• Drag to explore: move the camera along the ruler, raise or lower it
 • Remembers your last setup
 • Works completely offline, in English and Russian
 • No ads, no accounts, no tracking. The app does not even have internet permission
@@ -41,10 +42,14 @@ Depth of field uses the standard formulas, with the circle of confusion set to t
 PhotoSim is free. Source code and website: github.com/Aleksandr-Kai/photosim
 ```
 
-### What's new (14/500)
+### What's new
 
 ```
-First release.
+• New subject: a dog (focus on the eyes)
+• Park and street backdrops
+• Out-of-focus areas in the camera's view are now blurred
+• The camera moves instead of the subject; distance is measured from the sensor
+• Subject and backdrop pickers right on the scene
 ```
 
 ---
@@ -68,14 +73,15 @@ PhotoSim: калькулятор ГРИП
 ```
 PhotoSim показывает, ещё до съёмки, какая часть сцены будет резкой.
 
-Выберите реальный объектив и матрицу камеры, задайте фокусное расстояние, диафрагму и расстояние до объекта, и вы увидите в масштабе зону приемлемой резкости с её ближней и дальней границами. Перетаскивайте объект или камеру прямо на сцене и смотрите, как мгновенно меняется зона резкости.
+Выберите реальный объектив и матрицу камеры, задайте фокусное расстояние, диафрагму и расстояние до объекта, и вы увидите в масштабе зону приемлемой резкости с её ближней и дальней границами. Перетаскивайте камеру прямо на сцене и смотрите, как мгновенно меняется зона резкости.
 
 ЧТО ВНУТРИ
 • Более 100 реальных объективов: Canon RF и EF, Nikon Z, Sony E, Fujifilm X, Micro Four Thirds, Sigma и Tamron, у каждого свой настоящий диапазон фокусных расстояний и диафрагм
-• 7 размеров матрицы: от среднего формата и полного кадра до 1 дюйма, смартфона и веб-камеры
+• 4 размера матрицы системных камер: средний формат, полный кадр, APS-C и Micro 4/3
 • Честный масштаб: камера, объект и фиксированная шкала 10 м нарисованы в пропорциях
-• Три объекта для проверки: человек, дерево и роза на столике
-• Исследуйте перетаскиванием: двигайте объект вдоль шкалы, поднимайте и опускайте камеру
+• Четыре объекта для проверки: человек, собака, дерево и роза на столике, а также фоны «парк» и «улица»
+• Реалистичное размытие: всё, что в кадре за пределами зоны резкости, плавно размывается
+• Исследуйте перетаскиванием: двигайте камеру вдоль шкалы, поднимайте и опускайте её
 • Запоминает последние настройки
 • Работает полностью офлайн, на русском и английском
 • Без рекламы, аккаунтов и слежки. У приложения даже нет разрешения на доступ в интернет
@@ -86,8 +92,12 @@ PhotoSim показывает, ещё до съёмки, какая часть �
 PhotoSim бесплатен. Исходный код и сайт: github.com/Aleksandr-Kai/photosim
 ```
 
-### What's new (13/500)
+### What's new
 
 ```
-Первый релиз.
+• Новый объект: собака (фокус на глазах)
+• Фоны «парк» и «улица»
+• Области вне зоны резкости в кадре теперь размываются
+• Двигается камера, а не объект; расстояние считается от матрицы
+• Выбор объекта и фона прямо на сцене
 ```

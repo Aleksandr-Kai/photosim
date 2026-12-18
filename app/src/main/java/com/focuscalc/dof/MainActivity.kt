@@ -2,10 +2,13 @@ package com.focuscalc.dof
 
 import android.app.Activity
 import android.content.ActivityNotFoundException
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.os.Build
 import android.os.Bundle
+import org.json.JSONObject
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowInsets
@@ -28,6 +31,86 @@ class MainActivity : Activity() {
         fun close() {
             runOnUiThread { finish() }
         }
+
+        // Lens-list update: the user picks a downloaded file (system file
+        // picker, so no storage permission) or pastes it from the clipboard;
+        // either way the text goes back to the page, which validates it.
+        @JavascriptInterface
+        fun pickLensFile() {
+            runOnUiThread {
+                val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                    addCategory(Intent.CATEGORY_OPENABLE)
+                    type = "*/*"
+                }
+                try {
+                    @Suppress("DEPRECATION")
+                    startActivityForResult(intent, REQUEST_LENS_FILE)
+                } catch (_: ActivityNotFoundException) {
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun readClipboard() {
+            runOnUiThread {
+                val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                val text = cm.primaryClip
+                    ?.takeIf { it.itemCount > 0 }
+                    ?.getItemAt(0)
+                    ?.coerceToText(this@MainActivity)
+                    ?.toString()
+                    .orEmpty()
+                sendLensInput(text, null)
+            }
+        }
+    }
+
+    private fun sendLensInput(text: String, problem: String?) {
+        val arg2 = if (problem == null) "null" else JSONObject.quote(problem)
+        webView.evaluateJavascript(
+            "window.photosimLensInput && window.photosimLensInput(" +
+                "${JSONObject.quote(text)}, $arg2)",
+            null,
+        )
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != REQUEST_LENS_FILE || resultCode != RESULT_OK) return
+        val uri = data?.data ?: return
+        val bytes = try {
+            contentResolver.openInputStream(uri)?.use { stream ->
+                // a lens list is a few tens of KB; read one byte past the
+                // limit so an oversized file is detected without loading it
+                stream.readNBytesCompat(MAX_LENS_FILE_BYTES + 1)
+            }
+        } catch (_: Exception) {
+            null
+        }
+        when {
+            bytes == null -> sendLensInput("", "read")
+            bytes.size > MAX_LENS_FILE_BYTES -> sendLensInput("", "big")
+            else -> sendLensInput(String(bytes, Charsets.UTF_8), null)
+        }
+    }
+
+    private fun java.io.InputStream.readNBytesCompat(limit: Int): ByteArray {
+        val out = java.io.ByteArrayOutputStream()
+        val buf = ByteArray(8192)
+        var total = 0
+        while (total < limit) {
+            val n = read(buf, 0, minOf(buf.size, limit - total))
+            if (n < 0) break
+            out.write(buf, 0, n)
+            total += n
+        }
+        return out.toByteArray()
+    }
+
+    companion object {
+        private const val REQUEST_LENS_FILE = 1
+        private const val MAX_LENS_FILE_BYTES = 512 * 1024
     }
 
     @Suppress("SetJavaScriptEnabled")

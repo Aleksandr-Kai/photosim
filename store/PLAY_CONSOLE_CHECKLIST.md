@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Пакет (`applicationId`) | `io.github.aleksandrkai.photosim` (после первой загрузки изменить нельзя) |
-| Версия | `versionName 1.0.0`, `versionCode 1` (для каждого нового загружаемого билда `versionCode` увеличивать) |
+| Версия | `versionName 1.2.0`, `versionCode 3` (для каждого нового загружаемого билда `versionCode` увеличивать) |
 | Целевой API | 36 (Android 16), minSdk 23 (Android 6.0) |
 | Разрешения | **нет ни одного** (INTERNET убран, шрифты вшиты в приложение) |
 | Файл для загрузки | `app/build/outputs/bundle/release/app-release.aab` (копия: `~/PhotoSim-release/`) |

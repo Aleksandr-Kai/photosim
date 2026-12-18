@@ -36,8 +36,12 @@ for name in ("styles.css", "script.js"):
         text = text.replace(old, new)
     assert "pointer:coarse" not in text and "pointer: coarse" not in text, name
     (assets / name).write_text(text, encoding="utf-8")
-for img in ("camera.png", "person.png", "tree.png", "rose.png"):
+for img in ("camera.png", "person.png", "tree.png", "rose.png", "dog.png"):
     shutil.copyfile(root / "img" / img, assets / "img" / img)
+for img in ("bg-park.jpg", "bg-street.jpg"):
+    shutil.copyfile(root / "img" / img, assets / "img" / img)
+    (root / "docs" / "img").mkdir(exist_ok=True)
+    shutil.copyfile(root / "img" / img, root / "docs" / "img" / img)
 # the GitHub Pages copy of the calculator shares the same script and styles
 for name in ("styles.css", "script.js"):
     shutil.copyfile(root / name, root / "docs" / name)

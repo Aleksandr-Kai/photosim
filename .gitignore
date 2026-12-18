@@ -16,3 +16,6 @@ keystore.properties
 *.jks
 *.keystore
 *.aab
+
+# tester e-mails (personal data, do not publish)
+store/testers.csv
