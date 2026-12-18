@@ -20,6 +20,10 @@ html = re.sub(
     html,
 )
 assert "googleapis" not in html, "external font link left in Android index.html"
+# the "Camera view" experiment is web-only for now: no button in the app
+# (script.js copes with the missing button)
+html, n_view = re.subn(r'\s*<div class="view-wrap">.*?</div>', "", html, count=1, flags=re.S)
+assert n_view == 1, "camera-view button block not found in index.html"
 (assets / "index.html").write_text(html, encoding="utf-8")
 
 # On the web the fullscreen HUD is limited to touch-first devices, detected
