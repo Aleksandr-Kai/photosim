@@ -5,6 +5,16 @@
 		en: {
 			subtitle: "Pick a lens, set your distance, see what stays sharp",
 			dragHint: "Drag the camera to change its height",
+			viewBtn: "Camera view",
+			viewExp: "experimental",
+			viewTitle: "View from the camera (experiment)",
+			viewGap: "From the road's edge",
+			viewGapPark: "Into the park",
+			viewPortrait: "Portrait",
+			viewHeight: "camera height",
+			viewBlur: "blur",
+			viewNA: "The view is not available for this selection. Choose the person and the street or park backdrop.",
+			viewBoost: "Blur boost",
 			subjectDistance: "Subject Distance",
 			focalLength: "Focal Length",
 			aperture: "Aperture",
@@ -66,6 +76,16 @@
 			subtitle:
 				"Выберите объектив, задайте расстояние и посмотрите, что останется резким",
 			dragHint: "Перетащите камеру, чтобы изменить её высоту",
+			viewBtn: "Вид из камеры",
+			viewExp: "экспериментально",
+			viewTitle: "Вид из камеры (эксперимент)",
+			viewGap: "От края дороги",
+			viewGapPark: "Вглубь парка",
+			viewPortrait: "Вертикально",
+			viewHeight: "высота камеры",
+			viewBlur: "размытие",
+			viewNA: "Вид недоступен для этого выбора. Выберите человека и фон «улица» или «парк».",
+			viewBoost: "Усиление размытия",
 			subjectDistance: "Расстояние до объекта",
 			focalLength: "Фокусное расстояние",
 			aperture: "Диафрагма",
@@ -2462,6 +2482,7 @@
 			tgLink.classList.toggle("is-hidden", state.distanceM >= SCENE_MAX_M - 1);
 		}
 
+		if (cameraViewRefresh) cameraViewRefresh();
 		saveState();
 	}
 
@@ -2575,24 +2596,31 @@
 			return v.toFixed(1);
 		};
 		var viewW = SCENE_VIEW_W;
-		var ext = clamp(0.15 * (nearX - farX), 8, 26);
-		var LEVELS = [
-			{ sigma: 1.6, from: -ext, span: 34 },
-			{ sigma: 3.2, from: 14, span: 40 },
-			{ sigma: 5.5, from: 50, span: 50 },
-			{ sigma: 8.5, from: 100, span: 60 },
-		];
+		// blur strength follows the real circle of confusion at each distance
+		// (diameter ∝ f² |s − sf| / (N (sf − f) s)), measured in units of the
+		// "acceptable" circle that defines the zone: 1 right at the zone's
+		// edge, growing continuously beyond it (and towards the lens), so the
+		// blur does not switch on at the edge of the green band but builds up
+		// from there, flattening out for a distant backdrop as it really does
+		var LEVELS = [{ sigma: 0.9 }, { sigma: 2.2 }, { sigma: 4 }, { sigma: 6.5 }];
 		// while a drag is going on, half the blur copies: the filters are
 		// what a tablet's GPU chokes on; the full set returns on release
-		if (dragLite) LEVELS = [LEVELS[0], LEVELS[2]];
-		// distance beyond the zone (negative inside it) at screen x
-		var beyond = function (x) {
-			if (x > nearX) return x - nearX;
-			if (x < farX) return farX - x;
-			return -Math.min(x - farX, nearX - x);
+		if (dragLite) LEVELS = [LEVELS[1], LEVELS[3]];
+		var BLUR_PER_COC = 0.5, // scene px of blur (sigma) per "acceptable circle" at first
+			BLUR_MAX = 6; // ...flattening out towards this: the drawing turns to fog beyond it
+		var fM = state.focal / 1000,
+			sFocus = Math.max(focusDistanceM(), fM * 1.01),
+			cAccM = Math.sqrt(sensor.w * sensor.w + sensor.h * sensor.h) / 1500 / 1000;
+		var sigmaAtX = function (x) {
+			var sd = Math.max((sensorX - x) / PIXELS_PER_METER, fM * 1.01);
+			var c = (fM * fM * Math.abs(sd - sFocus)) / (state.aperture * (sFocus - fM) * sd);
+			return BLUR_MAX * Math.tanh((BLUR_PER_COC * c) / cAccM / BLUR_MAX);
 		};
+		// share of blur copy k at screen x: it fades in as the wanted blur
+		// passes the strength of the copy before it, up to its own strength
 		var alphaAt = function (k, x) {
-			return clamp((beyond(x) - LEVELS[k].from) / LEVELS[k].span, 0, 1);
+			var prev = k ? LEVELS[k - 1].sigma : 0;
+			return clamp((sigmaAtX(x) - prev) / (LEVELS[k].sigma - prev), 0, 1);
 		};
 		var STEPS = 48;
 		// a horizontal alpha ramp as a mask; weight(x) in 0..1
@@ -3646,6 +3674,308 @@
 		return gear;
 	}
 
+	// ---- EXPERIMENT: the view through the camera ----
+	// Flat emulation from the scene's own settings: the subject stands on the
+	// ground at the focus distance, the backdrop is a vertical plane `gap`
+	// metres behind it. Positions follow the pinhole model (focal length +
+	// sensor height, camera at the scene's height, looking level); blur is the
+	// real circle of confusion of each plane for the distance the lens is
+	// focused at.
+	var cameraViewRefresh = null;
+	var CV_EYE_M = 1.6; // height of the drawn horizon (3rd field of CV_BG: its share of the picture height) above the picture's ground edge
+	// [picture, aspect, horizon (share of the height), horizontal angle of view in degrees (0: a flat picture), height of the picture's camera]
+	// street: the road's edge is ~7.5 m and the building line ~17.5 m from the picture's camera (10 m of pavement between)
+	// then: nearest / farthest ground a subject can stand on (metres from that camera), default place, label
+	// park: the picture's ground runs from ~4 m to the tree line at ~35 m (estimated)
+	var CV_BG = {
+		park: ["img/exp-park.jpg", 1344 / 756, 0.58, 100, 1.7, 5, 35, 6, "viewGapPark"],
+		street: ["img/exp-street.jpg", 1344 / 756, 0.53, 100, 1.93, 7.5, 17.5, 2, "viewGap"],
+	};
+	var CV_DEFAULT_GEO = { curb: 7.5, wall: 17.5, pos: 2 };
+
+	var cvSources = {};
+	function cvSource(src, done) {
+		var c = cvSources[src];
+		if (c && c.data) return c;
+		if (!c) {
+			c = cvSources[src] = {};
+			var img = new Image();
+			img.onload = function () {
+				var cv = document.createElement("canvas");
+				cv.width = img.naturalWidth;
+				cv.height = img.naturalHeight;
+				var cx = cv.getContext("2d");
+				cx.drawImage(img, 0, 0);
+				c.w = cv.width;
+				c.h = cv.height;
+				c.data = cx.getImageData(0, 0, c.w, c.h).data;
+				done();
+			};
+			img.src = src;
+		}
+		return null;
+	}
+	// The street picture is wide-angle, so it is read as a panorama (angle <->
+	// picture position, linear both ways) seen from a virtual camera of height
+	// eye, and given a little geometry to move around in: the ground is a
+	// plane, everything above the building line is a wall at wallZ metres
+	// (curbZ is the road's edge). Each output pixel casts its own ray from
+	// OUR camera, hits the ground or the wall, and reads the picture where the
+	// virtual camera would have seen that point — so the lens's field of view,
+	// the camera's height and its position all show, and the picture's own
+	// distortion is straightened out. Depth also gives each row its blur.
+	function cvDrawScene(canvas, src, info, o) {
+		var W = Math.round(o.Wf + 2 * o.pad),
+			H = Math.round(o.Hf + 2 * o.pad);
+		var base = document.createElement("canvas");
+		base.width = W;
+		base.height = H;
+		var bctx = base.getContext("2d");
+		var out = bctx.createImageData(W, H),
+			od = out.data;
+		var sd = src.data,
+			sw = src.w,
+			sh = src.h;
+		var Hr = (info[3] * Math.PI) / 180,
+			Vr = (Hr * sh) / sw;
+		var zWall = o.wallRel; // wall distance from our camera
+		for (var oy = 0; oy < H; oy++) {
+			var dy = o.Hf / 2 - (oy - o.pad);
+			// ground hit (only for rays pointing down), unless the wall is nearer
+			var sG = dy < 0 ? o.camH / -dy : Infinity;
+			for (var ox = 0; ox < W; ox++) {
+				var dx = ox - o.pad - o.Wf / 2;
+				var sW = zWall / o.k;
+				var s = Math.min(sG, sW);
+				var X = dx * s,
+					Y = o.camH + dy * s,
+					Z = Math.max(o.k * s + o.camZ, 0.3); // in the virtual camera's frame
+				var rho = Math.sqrt(X * X + Z * Z);
+				var u = 0.5 + Math.atan2(X, Z) / Hr,
+					v = info[2] - Math.atan2(Y - info[4], rho) / Vr;
+				u = Math.min(Math.max(u, 0), 1) * (sw - 1);
+				v = Math.min(Math.max(v, 0), 1) * (sh - 1);
+				var x0 = u | 0,
+					y0 = v | 0,
+					x1 = Math.min(x0 + 1, sw - 1),
+					y1 = Math.min(y0 + 1, sh - 1),
+					fx = u - x0,
+					fy = v - y0;
+				var i00 = (y0 * sw + x0) * 4,
+					i10 = (y0 * sw + x1) * 4,
+					i01 = (y1 * sw + x0) * 4,
+					i11 = (y1 * sw + x1) * 4;
+				var w00 = (1 - fx) * (1 - fy),
+					w10 = fx * (1 - fy),
+					w01 = (1 - fx) * fy,
+					w11 = fx * fy;
+				var oi = (oy * W + ox) * 4;
+				for (var ch = 0; ch < 3; ch++) {
+					od[oi + ch] = sd[i00 + ch] * w00 + sd[i10 + ch] * w10 + sd[i01 + ch] * w01 + sd[i11 + ch] * w11;
+				}
+				od[oi + 3] = 255;
+			}
+		}
+		bctx.putImageData(out, 0, 0);
+		// blur by depth: rows are binned by their blur, each bin is the
+		// picture blurred that much, clipped to its own rows
+		canvas.width = W;
+		canvas.height = H;
+		var ctx = canvas.getContext("2d");
+		var BINS = 7,
+			rows = [];
+		for (var r = 0; r < H; r++) {
+			var dyr = o.Hf / 2 - (r - o.pad);
+			var sg = dyr < 0 ? o.camH / -dyr : Infinity;
+			var depth = Math.min(sg * o.k, zWall);
+			rows.push(Math.round((o.sigmaAt(depth) / o.maxSigma) * BINS));
+		}
+		for (var b = 0; b <= BINS; b++) {
+			ctx.save();
+			ctx.beginPath();
+			var any = false;
+			for (var r2 = 0; r2 < H; r2++) {
+				if (rows[r2] === b) {
+					ctx.rect(0, r2, W, 1);
+					any = true;
+				}
+			}
+			if (any) {
+				ctx.clip();
+				var sg2 = (b / BINS) * o.maxSigma;
+				ctx.filter = sg2 > 0.05 ? "blur(" + sg2.toFixed(2) + "px)" : "none";
+				ctx.drawImage(base, 0, 0);
+			}
+			ctx.restore();
+		}
+	}
+
+	function openCameraView() {
+		if (cameraViewRefresh) return;
+		var gap = 4,
+			pos = 2,
+			boost = 1,
+			portrait = false;
+		var ov = document.createElement("div");
+		ov.className = "cv-overlay";
+		ov.innerHTML =
+			'<div class="cv-dialog"><div class="cv-head"><b class="cv-title"></b>' +
+			'<label class="cv-opt"><input type="checkbox" class="cv-portrait"><span class="cv-portrait-l"></span></label>' +
+			'<button class="cv-close" aria-label="Close">×</button></div>' +
+			'<div class="cv-stage"><div class="cv-frame"><div class="cv-bg"><div class="cv-sky"></div><div class="cv-ground"></div><img class="cv-bgimg" alt=""><canvas class="cv-bgcv"></canvas></div>' +
+			'<img class="cv-subj" alt=""><div class="cv-na"></div></div></div>' +
+			'</div>';
+		document.body.appendChild(ov);
+		var q = function (c) {
+			return ov.querySelector(c);
+		};
+		var frame = q(".cv-frame");
+		function close() {
+			cameraViewRefresh = null;
+			document.removeEventListener("keydown", onKey);
+			window.removeEventListener("resize", onResize);
+			ov.remove();
+		}
+		function onKey(e) {
+			if (e.key === "Escape") close();
+		}
+		function onResize() {
+			if (cameraViewRefresh) cameraViewRefresh();
+		}
+		document.addEventListener("keydown", onKey);
+		window.addEventListener("resize", onResize);
+		q(".cv-close").onclick = close;
+		// a floating panel: the scene behind stays live (drag the camera and the
+		// view follows); the header moves the panel out of the way
+		var dlg = q(".cv-dialog");
+		q(".cv-head").addEventListener("pointerdown", function (e) {
+			if (e.target.closest("button,label")) return;
+			var r = dlg.getBoundingClientRect(),
+				dx = e.clientX - r.left,
+				dy = e.clientY - r.top;
+			var mv = function (ev) {
+				dlg.style.right = "auto";
+				dlg.style.bottom = "auto";
+				dlg.style.left = clamp(ev.clientX - dx, 0, window.innerWidth - 80) + "px";
+				dlg.style.top = clamp(ev.clientY - dy, 0, window.innerHeight - 40) + "px";
+			};
+			var up = function () {
+				document.removeEventListener("pointermove", mv);
+				document.removeEventListener("pointerup", up);
+			};
+			document.addEventListener("pointermove", mv);
+			document.addEventListener("pointerup", up);
+			e.preventDefault();
+		});
+		q(".cv-portrait").onchange = function () {
+			portrait = this.checked;
+			cameraViewRefresh();
+		};
+		cameraViewRefresh = function () {
+			var t = UI_TEXT[currentLanguage];
+			var sensor = getSensor(),
+				subject = getSubject();
+			q(".cv-title").textContent = t.viewTitle;
+			q(".cv-portrait-l").textContent = t.viewPortrait;
+			var bgInfo = CV_BG[state.bgId];
+			var geo = bgInfo && bgInfo[3] ? { curb: bgInfo[5], wall: bgInfo[6], pos: bgInfo[7] } : CV_DEFAULT_GEO;
+			// the subject's place is fixed per backdrop (street: 2 m from the
+			// road's edge, park: 6 m in); the blur is shown as it is, never boosted
+			pos = geo.pos;
+			gap = Math.max(0.3, geo.wall - geo.curb - pos);
+			var sw = portrait ? sensor.h : sensor.w,
+				sh = portrait ? sensor.w : sensor.h; // mm
+			var maxW = Math.min(window.innerWidth * 0.9 - 24, 460);
+			var maxH = window.innerHeight * 0.5;
+			var Wf = Math.min(maxW, maxH * (sw / sh)),
+				Hf = Wf * (sh / sw);
+			frame.style.width = Wf + "px";
+			frame.style.height = Hf + "px";
+
+			// only a person against one of the two pictured backdrops is drawn;
+			// otherwise the same frame stays, with a message in place of the picture
+			var available = subject.icon === "person" && !!bgInfo;
+			q(".cv-bg").style.display = available ? "" : "none";
+			q(".cv-subj").style.display = available ? "" : "none";
+			var na = q(".cv-na");
+			na.style.display = available ? "none" : "flex";
+			na.textContent = t.viewNA;
+			if (!available) return;
+
+			var fM = state.focal / 1000,
+				shM = sh / 1000;
+			var k = (Hf * fM) / shM; // px per metre at a distance of 1 m
+			var camH = Math.max(0.05, (SCENE_GROUND_Y - state.cameraY) / PIXELS_PER_METER);
+			var yAt = function (h, d) {
+				return Hf / 2 - ((h - camH) * k) / d;
+			};
+			var N = state.aperture,
+				sf = Math.max(focusDistanceM(), fM * 1.01);
+			// blur sigma (px) of a plane at distance d: disc diameter / 4
+			var sigmaAt = function (d) {
+				var c = ((fM * fM) / (N * (sf - fM))) * (Math.abs(d - sf) / d); // m on the sensor
+				return (((c / shM) * Hf) / 4) * boost;
+			};
+
+			var dS = Math.max(state.distanceM, 0.05),
+				dB = dS + gap;
+			var sB = sigmaAt(dB),
+				pad = Math.ceil(sB * 3) + 2;
+			var im = q(".cv-bgimg"),
+				cvs = q(".cv-bgcv"),
+				bgBox = q(".cv-bg");
+			im.style.display = "none";
+			cvs.style.display = "none";
+			q(".cv-ground").style.display = "";
+			q(".cv-sky").style.background = bgInfo ? "#eceeee" : "#e4e7e7";
+			var srcData = bgInfo && bgInfo[3] ? cvSource(bgInfo[0], function () {
+				if (cameraViewRefresh) cameraViewRefresh();
+			}) : null;
+			if (srcData) {
+				// depth of every row decides its blur; the largest one sets the padding
+				var wallRel = dS + gap,
+					maxSigma = sigmaAt(wallRel);
+				for (var ry = 0; ry <= Hf; ry += 4) {
+					var dyy = Hf / 2 - ry;
+					if (dyy < 0) maxSigma = Math.max(maxSigma, sigmaAt(Math.min((camH / -dyy) * k, wallRel)));
+				}
+				var padC = Math.ceil(maxSigma * 3) + 2;
+				bgBox.style.cssText = "inset:" + -padC + "px";
+				q(".cv-ground").style.display = "none";
+				cvs.style.cssText = "display:block;position:absolute;left:0;top:0;width:" + (Wf + 2 * padC) + "px;height:" + (Hf + 2 * padC) + "px";
+				cvDrawScene(cvs, srcData, bgInfo, {
+					Wf: Wf, Hf: Hf, pad: padC, k: k, camH: camH, wallRel: wallRel, maxSigma: Math.max(maxSigma, 0.01), sigmaAt: sigmaAt,
+					camZ: geo.curb + pos - dS,
+				});
+				sB = maxSigma;
+			} else {
+				bgBox.style.cssText = "inset:" + -pad + "px;filter:" + (sB > 0.05 ? "blur(" + sB.toFixed(2) + "px)" : "none");
+				q(".cv-ground").style.top = (yAt(0, dB) + pad).toFixed(1) + "px";
+				if (bgInfo) {
+					var Hb = CV_EYE_M / (1 - bgInfo[2]),
+						Wb = Hb * bgInfo[1],
+						pxm = k / dB;
+					if (im.getAttribute("src") !== bgInfo[0]) im.src = bgInfo[0];
+					im.style.cssText =
+						"display:block;width:" + (Wb * pxm).toFixed(1) + "px;height:" + (Hb * pxm).toFixed(1) + "px;left:" +
+						(Wf / 2 - (Wb * pxm) / 2 + pad).toFixed(1) + "px;top:" + (yAt(Hb, dB) + pad).toFixed(1) + "px";
+				}
+			}
+
+			var sub = q(".cv-subj");
+			var src = { person: "img/exp-model.png", tree: TREE_IMG_SRC, object: ROSE_IMG_SRC, dog: DOG_IMG_SRC }[subject.icon];
+			var asp = { person: 491 / 1297, tree: TREE_IMG_ASPECT, object: ROSE_IMG_ASPECT, dog: DOG_IMG_ASPECT }[subject.icon];
+			if (sub.getAttribute("src") !== src) sub.src = src;
+			var hPx = (subject.sizeM * k) / dS,
+				wPx = hPx * asp,
+				sS = sigmaAt(dS);
+			sub.style.cssText =
+				"width:" + wPx.toFixed(1) + "px;height:" + hPx.toFixed(1) + "px;left:" + (Wf / 2 - wPx / 2).toFixed(1) +
+				"px;top:" + (yAt(0, dS) - hPx).toFixed(1) + "px;filter:" + (sS > 0.05 ? "blur(" + sS.toFixed(2) + "px)" : "none");
+		};
+		cameraViewRefresh();
+	}
+
 	function init() {
 		var firstRun = tutorialWanted();
 		loadStoredLensList();
@@ -3717,6 +4047,8 @@
 			setTimeout(render, 150);
 		});
 
+		var viewBtn = $("btn-view");
+		if (viewBtn) viewBtn.addEventListener("click", openCameraView);
 		render();
 		// Standalone (the Android app, or the page opened directly) follows the
 		// device language; embedded in the website the parent page chooses it

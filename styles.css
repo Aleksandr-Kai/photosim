@@ -817,3 +817,27 @@
   user-select:none;
   -webkit-user-drag:none;
 }
+
+  /* EXPERIMENT: view through the camera */
+  .view-btn{font:inherit; font-size:0.85rem; font-weight:600; color:var(--text); background:var(--surface-2); border:1px solid var(--border); border-radius:0.6rem; padding:0.5rem 0.9rem; cursor:pointer;}
+  .view-btn:hover{background:var(--surface-3);}
+  .cv-overlay{position:fixed; inset:0; z-index:50; pointer-events:none;}
+  .cv-dialog{position:fixed; right:1rem; bottom:1rem; pointer-events:auto; background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:0.9rem; padding:0.9rem 1rem 1rem; max-width:96vw; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:0.7rem;}
+  .cv-head{cursor:move; display:flex; align-items:center; gap:1rem;}
+  .cv-title{flex:1; font-size:0.95rem;}
+  .cv-opt{display:flex; align-items:center; gap:0.4rem; font-size:0.8rem; color:var(--text-dim); cursor:pointer;}
+  .cv-close{font:inherit; font-size:1.4rem; line-height:1; background:none; border:0; color:var(--text-dim); cursor:pointer;}
+  .cv-stage{display:flex; justify-content:center;}
+  .cv-frame{position:relative; overflow:hidden; background:#e4e7e7; border:1px solid var(--border); user-select:none;}
+  .cv-bg{position:absolute;}
+  .cv-sky,.cv-ground{position:absolute; left:0; right:0;}
+  .cv-sky{top:0; bottom:0;}
+  .cv-ground{bottom:0;}
+  .cv-bgimg,.cv-subj{position:absolute; max-width:none; pointer-events:none;}
+  .cv-info{min-height:1.2em; font:0.78rem "IBM Plex Mono", monospace; color:var(--text-dim);}
+  .cv-gap{display:flex; align-items:center; gap:0.7rem; font-size:0.8rem; color:var(--text-dim);}
+  .cv-gap input{flex:1;}
+  .cv-gap b{min-width:3.5rem; text-align:right; color:var(--text); font-weight:600;}
+  .cv-na{position:absolute; inset:0; align-items:center; justify-content:center; padding:1rem 1.4rem; text-align:center; font-size:0.9rem; line-height:1.4; font-weight:500; color:#2c3634; background:#e4e7e7;}
+  .view-wrap{display:flex; flex-direction:column; align-items:center; gap:0.2rem;}
+  .view-exp{font-size:0.62rem; letter-spacing:0.04em; text-transform:uppercase; color:var(--text-dim);}
