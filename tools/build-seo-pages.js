@@ -15,7 +15,7 @@ const ROOT = path.resolve(__dirname, "..");
 const DOCS = path.join(ROOT, "docs");
 const SITE = "https://aleksandr-kai.github.io/photosim";
 const APK =
-	"https://github.com/Aleksandr-Kai/photosim/releases/download/v1.3.0/PhotoSim.apk";
+	"https://github.com/Aleksandr-Kai/photosim/releases/download/v1.3.1/PhotoSim.apk";
 
 // ---------- data ----------
 const src = fs.readFileSync(path.join(ROOT, "script.js"), "utf8");
@@ -128,7 +128,7 @@ const T = {
 		langSel: "Language",
 		calc: "Depth of field calculator",
 		download: "Download for Android (APK)",
-		meta: "v1.3.0 · Android 6.0+ · works offline",
+		meta: "v1.3.1 · Android 6.0+ · works offline",
 		factsH: "Key numbers",
 		tableH: "Depth of field table",
 		hyperH: "Hyperfocal distance",
@@ -151,7 +151,7 @@ const T = {
 		langSel: "Выбор языка",
 		calc: "Калькулятор ГРИП",
 		download: "Скачать для Android (APK)",
-		meta: "v1.3.0 · Android 6.0+ · работает офлайн",
+		meta: "v1.3.1 · Android 6.0+ · работает офлайн",
 		factsH: "Ключевые цифры",
 		tableH: "Таблица глубины резкости (ГРИП)",
 		hyperH: "Гиперфокальное расстояние",

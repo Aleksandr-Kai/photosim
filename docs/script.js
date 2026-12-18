@@ -3391,14 +3391,40 @@
 			line.setAttribute("marker-end", "url(#tut-head)");
 			svg.appendChild(line);
 		}
+		// every tip is placed where it covers neither the controls it points
+		// at nor another tip: `occupied` collects those rectangles
+		var occupied = [];
+		function hits(a, b) {
+			return a.left < b.right + 8 && b.left < a.right + 8 && a.top < b.bottom + 8 && b.top < a.bottom + 8;
+		}
+		function box(x, y, w, h) {
+			return { left: x, top: y, right: x + w, bottom: y + h };
+		}
 		function place(tip, x, y) {
 			var w = tip.offsetWidth;
 			var h = tip.offsetHeight;
-			x = clamp(x, 8, window.innerWidth - w - 8);
-			y = clamp(y, 8, window.innerHeight - h - 8);
+			var maxX = window.innerWidth - w - 8;
+			var maxY = window.innerHeight - h - 8;
+			x = clamp(x, 8, maxX);
+			var best = clamp(y, 8, maxY);
+			// slide down from the preferred spot, then up, to the first free one
+			var cands = [];
+			for (var d = 0; d < window.innerHeight; d += 10) {
+				cands.push(y + d, y - d);
+			}
+			for (var k = 0; k < cands.length; k++) {
+				var cy = cands[k];
+				if (cy < 8 || cy > maxY) continue;
+				var bx = box(x, cy, w, h);
+				if (!occupied.some(function (o) { return hits(bx, o); })) {
+					best = cy;
+					break;
+				}
+			}
 			tip.style.left = x + "px";
-			tip.style.top = y + "px";
-			return { x: x, y: y, w: w, h: h };
+			tip.style.top = best + "px";
+			occupied.push(box(x, best, w, h));
+			return { x: x, y: best, w: w, h: h };
 		}
 		function layout() {
 			Array.prototype.slice
@@ -3407,36 +3433,44 @@
 					svg.removeChild(n);
 				});
 			var pills = rect(".hud-pills");
+			var strips = rect(".hud-strips");
 			var sl = rect(".hud-sliders");
 			var cam = rect(".cam-drag");
-			var sub = rect("image.subj-drag");
-			var c = clamp;
-			var b;
-			if (pills) {
-				b = place(tips[0], (sl ? sl.right : pills.left) + 16, pills.bottom + 18);
-				var px = c(b.x + b.w / 2, pills.left + 20, pills.right - 20);
-				arrow(b.x + b.w / 2, b.y - 2, px, pills.bottom + 4);
-			}
-			if (sl) {
-				var y2 = b ? b.y + b.h + 16 : sl.top;
-				var s = place(tips[1], sl.right + 16, y2);
-				arrow(s.x - 2, s.y + s.h / 2, sl.right + 4, c(s.y + s.h / 2, sl.top + 12, sl.bottom - 12));
-			}
-			if (cam) {
-				var t = place(tips[2], cam.left - 10, cam.top - 100);
-				arrow(t.x + t.w / 2, t.y + t.h + 2, cam.left + cam.width / 2, cam.top - 4);
-			}
-			if (sub) {
-				var right = sub.right + 24 + 220 < window.innerWidth;
-				var u = place(
-					tips[3],
-					right ? sub.right + 24 : sub.left - 24 - 220,
-					sub.top + sub.height / 2 - 20,
-				);
-				if (right) arrow(u.x - 2, u.y + u.h / 2, sub.right + 4, u.y + u.h / 2);
-				else arrow(u.x + u.w + 2, u.y + u.h / 2, sub.left - 4, u.y + u.h / 2);
-			}
+			var af = rect(".af-switch");
+			var acts = rect(".app-actions");
+			occupied = [];
+			[pills, strips, sl, cam, af, acts].forEach(function (r) {
+				if (r && r.width) occupied.push(r);
+			});
 			ok.style.left = window.innerWidth / 2 - ok.offsetWidth / 2 + "px";
+			var okr = ok.getBoundingClientRect();
+			occupied.push(okr);
+			var c = clamp;
+			// 1. lens / sensor / subject / backdrop: just under the rows of pickers
+			var top = strips || pills;
+			var a;
+			if (top) {
+				a = place(tips[0], (pills || top).left, top.bottom + 20);
+				arrow(a.x + 30, a.y - 2, c(a.x + 30, top.left + 10, top.right - 10), top.bottom + 4);
+			}
+			// 2. focal length / aperture: under the slider panel
+			if (sl) {
+				var s2 = place(tips[1], sl.right - 216, sl.bottom + 20);
+				arrow(s2.x + s2.w - 30, s2.y - 2, sl.right - 30, sl.bottom + 4);
+			}
+			// 3. camera: to the right of it, arrow pointing back at it
+			if (cam) {
+				var th = tips[2].offsetHeight;
+				var t = place(tips[2], cam.right + 44, cam.top + cam.height / 2 - th / 2);
+				arrow(t.x - 2, t.y + t.h / 2, cam.right + 6, cam.top + cam.height / 2);
+			}
+			// 4. AF / MF: next to the first tip, pointing at the switch
+			if (af && af.width) {
+				var f = place(tips[3], a ? a.x + a.w + 24 : af.left, af.bottom + 20);
+				arrow(f.x + 20, f.y - 2, c(f.x + 20, af.left + 10, af.right - 10), af.bottom + 4);
+			} else {
+				tips[3].style.display = "none";
+			}
 		}
 		function hide() {
 			root.hidden = true;

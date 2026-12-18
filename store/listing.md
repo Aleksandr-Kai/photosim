@@ -47,6 +47,7 @@ PhotoSim is free. Source code and website: github.com/Aleksandr-Kai/photosim
 
 ```
 • AF / MF switch: in manual focus, drag the focus plane; it stays put when you move the camera
+• Tutorial hints no longer overlap each other or the controls
 • Smoother camera dragging on tablets
 • Cleaner scene layout and more space behind the subject
 ```
@@ -96,6 +97,7 @@ PhotoSim бесплатен. Исходный код и сайт: github.com/Ale
 
 ```
 • Переключатель AF / MF: в ручном фокусе плоскость фокуса перетаскивается и остаётся на месте при движении камеры
+• Подсказки обучения больше не перекрывают друг друга и элементы управления
 • Плавнее перетаскивание камеры на планшетах
 • Аккуратнее расположение панелей и больше места за объектом
 ```
