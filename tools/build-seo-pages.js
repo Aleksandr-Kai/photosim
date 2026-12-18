@@ -31,6 +31,7 @@ function grab(name) {
 	return eval(src.slice(start, j + 1));
 }
 const SENSORS = grab("SENSORS");
+const LENS_DB_VERSION = Number(src.match(/var LENS_DB_VERSION = (\d+);/)[1]);
 const LENSES = grab("LENSES").filter((l) => l.minF && l.group);
 
 const sensorOf = (l) =>
@@ -475,7 +476,7 @@ ${groups
 }
 
 // ---------- privacy policy ----------
-const POLICY_DATE = { en: "13 December 2026", ru: "13 декабря 2026" };
+const POLICY_DATE = { en: "16 December 2026", ru: "16 декабря 2026" };
 const POLICY = {
 	en: {
 		title: "PhotoSim Privacy Policy",
@@ -488,6 +489,7 @@ const POLICY = {
 <li>It contains no advertising, analytics, crash-reporting or other third-party SDKs.</li>
 <li>The only thing it stores is your <strong>last settings</strong> (selected lens, sensor and subject, focal length, aperture, distance and camera position) so they are restored the next time you open the app. This stays in the app's private storage on your device and never leaves it. Uninstalling the app or clearing its data deletes it.</li>
 <li>Tapping the author's Telegram link opens it in your browser or Telegram app; those services have their own privacy policies.</li>
+<li>The optional lens-list update is done by hand: the link in the app's lens-list dialog opens this website in your browser, and only when you tap "Choose file…" or "Paste from clipboard" does the app read the file you picked or the clipboard text, once, to check and store the new lens list on your device. Nothing is sent anywhere.</li>
 </ul>`],
 			["This website", `<ul>
 <li>The website (aleksandr-kai.github.io/photosim) is hosted on GitHub Pages. As the host, GitHub may process technical data such as your IP address when you visit; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a>.</li>
@@ -512,6 +514,7 @@ const POLICY = {
 <li>В нём нет рекламы, аналитики, отправки отчётов о сбоях и других сторонних SDK.</li>
 <li>Единственное, что приложение хранит, — ваши <strong>последние настройки</strong> (выбранные объектив, матрица и объект, фокусное расстояние, диафрагма, расстояние и положение камеры), чтобы восстановить их при следующем запуске. Они лежат в закрытом хранилище приложения на вашем устройстве и никуда не передаются. При удалении приложения или очистке его данных они стираются.</li>
 <li>Ссылка на Telegram автора открывается в вашем браузере или в приложении Telegram; у этих сервисов своя политика конфиденциальности.</li>
+<li>Необязательное обновление списка объективов выполняется вручную: ссылка в окне списка объективов открывает этот сайт в вашем браузере, а приложение читает выбранный вами файл или текст из буфера обмена только когда вы нажимаете «Выбрать файл…» или «Вставить из буфера», один раз, чтобы проверить и сохранить новый список на устройстве. Ничего никуда не отправляется.</li>
 </ul>`],
 			["Этот сайт", `<ul>
 <li>Сайт (aleksandr-kai.github.io/photosim) размещён на GitHub Pages. Как хостинг-провайдер, GitHub может обрабатывать технические данные, например ваш IP-адрес, при посещении; см. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Заявление о конфиденциальности GitHub</a>.</li>
@@ -554,6 +557,127 @@ ${c.sections.map(([h, body]) => `<h2>${h}</h2>\n${body}`).join("\n")}
 	);
 }
 
+// ---------- lens list download page ----------
+// docs/lenses.json is the source of the lens list (edit it, then run
+// tools/sync-lenses.py); this page only hands it out. The lens list in the
+// app and the website both come from that file.
+const LENS_DATA = {
+	en: {
+		title: "PhotoSim lens list",
+		h1: "Lens list for the PhotoSim app",
+		p: `Latest list: <strong>version ${LENS_DB_VERSION}</strong>, ${LENSES.length} lenses. In the app open the gear button, tap "Choose file…" and pick the downloaded file, or copy the text below and use "Paste from clipboard".`,
+		download: "Download lens list",
+		copy: "Copy list text",
+		copied: "Copied",
+		failed: "Couldn't copy. Use the download button instead.",
+		note: "Only needed to get lenses added after your app version was released. Nothing is sent from the app: you move the file yourself.",
+		listH: "Lenses in this list",
+		search: "Search lenses (e.g. 85, sigma, f/1.4)",
+		none: "No lenses match.",
+		shown: "Showing {n} of {t}",
+		total: (n) => `${n} lenses`,
+	},
+	ru: {
+		title: "Список объективов PhotoSim",
+		h1: "Список объективов для приложения PhotoSim",
+		p: `Свежий список: <strong>версия ${LENS_DB_VERSION}</strong>, объективов: ${LENSES.length}. В приложении нажмите шестерёнку, «Выбрать файл…» и укажите скачанный файл, либо скопируйте текст ниже и нажмите «Вставить из буфера».`,
+		download: "Скачать список объективов",
+		copy: "Скопировать текст списка",
+		copied: "Скопировано",
+		failed: "Не удалось скопировать. Воспользуйтесь кнопкой скачивания.",
+		note: "Нужно только чтобы получить объективы, добавленные после выхода вашей версии приложения. Приложение ничего не отправляет: файл вы переносите сами.",
+		listH: "Объективы в этом списке",
+		search: "Поиск по объективам (например, 85, sigma, f/1.4)",
+		none: "Ничего не найдено.",
+		shown: "Показано {n} из {t}",
+		total: (n) => `объективов: ${n}`,
+	},
+};
+// same system grouping as the app's lens picker (see SYSTEM_OF in script.js)
+const SYSTEM_OF = {
+	"Canon RF (Full Frame)": "Canon RF",
+	"Canon RF-S (APS-C)": "Canon RF",
+	"Canon EF (Full Frame DSLR)": "Canon EF",
+	"Canon EF-S (APS-C DSLR)": "Canon EF",
+	"Nikon Z (Full Frame)": "Nikon Z",
+	"Nikon Z DX (APS-C)": "Nikon Z",
+	"Sony E (Full Frame)": "Sony E",
+	"Sony E (APS-C)": "Sony E",
+	"Fujifilm X (APS-C)": "Fujifilm X",
+};
+const systemOf = (l) =>
+	l.group === "Third-Party (Various Mounts)" ? l.name.split(" ")[0] : SYSTEM_OF[l.group] || l.group;
+function lensListHtml(lang) {
+	const c = LENS_DATA[lang];
+	const groups = new Map();
+	for (const l of LENSES) {
+		const g = systemOf(l);
+		if (!groups.has(g)) groups.set(g, []);
+		groups.get(g).push(l);
+	}
+	const gName = (g) => (lang === "ru" && g === "Micro Four Thirds" ? "Микро 4/3" : g);
+	const focal = (l) => (l.minF === l.maxF ? `${l.minF}` : `${l.minF}–${l.maxF}`);
+	const ap = (l) => (l.wMin === l.wMax ? `f/${l.wMin}` : `f/${l.wMin}–${l.wMax}`);
+	const body = [...groups]
+		.map(
+			([g, ls]) =>
+				`<details class="lg"><summary>${esc(gName(g))} <span class="lg-n">${ls.length}</span></summary><ul class="lg-list">${ls
+					.map(
+						(l) =>
+							`<li data-s="${esc((l.name + " " + g + " " + focal(l) + "mm " + ap(l)).toLowerCase())}"><span>${esc(l.name)}</span> <span class="lg-m">${focal(l)} ${lang === "ru" ? "мм" : "mm"} · ${ap(l)}</span></li>`,
+					)
+					.join("")}</ul></details>`,
+		)
+		.join("\n");
+	return `<h2>${esc(c.listH)} <span class="lg-total">· ${esc(c.total(LENSES.length))}</span></h2>
+<input type="search" id="lens-q" class="lg-q" placeholder="${esc(c.search)}" aria-label="${esc(c.search)}" autocomplete="off" />
+<p id="lens-count" class="lg-count" role="status"></p>
+<div id="lens-groups">
+${body}
+</div>
+<p id="lens-none" class="lg-count" hidden>${esc(c.none)}</p>`;
+}
+
+function lensDataPage(lang) {
+	const c = LENS_DATA[lang];
+	const root = lang === "ru" ? "../../" : "../";
+	const url = `${SITE}${lang === "ru" ? "/ru" : ""}/lenses-data/`;
+	return (
+		head({
+			lang,
+			title: `${c.title} | PhotoSim`,
+			desc: c.title,
+			canonical: url,
+			altEn: `${SITE}/lenses-data/`,
+			altRu: `${SITE}/ru/lenses-data/`,
+			root,
+			jsonld: [],
+		}).replace("<head>", '<head>\n<meta name="robots" content="noindex,follow" />') +
+		`
+<header class="hero-simple" style="padding-top:2.6rem"><h1>${esc(c.h1)}</h1><p>${c.p}</p></header>
+<article>
+<p class="cta-row" style="display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem"><a class="cta" href="${root}lenses.json" download="photosim-lenses.json">${esc(c.download)}</a> <button type="button" id="copy-list" class="cta" style="cursor:pointer;font:inherit;background:var(--surface);color:var(--text);border:1px solid var(--border)">${esc(c.copy)}</button> <span id="copy-state" role="status"></span></p>
+<p>${esc(c.note)}</p>
+${lensListHtml(lang)}
+</article>
+<style>
+.lg-q{ width:100%; font:inherit; font-size:1rem; padding:.7rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); color:var(--text); margin:.4rem 0 .3rem; }
+.lg-count{ font-size:.85rem; color:var(--text-dim); margin:.2rem 0 .8rem; min-height:1.2em; }
+.lg-total{ font-weight:400; color:var(--text-dim); font-size:.95rem; }
+.lg-n{ font-weight:400; color:var(--text-dim); font-size:.85rem; margin-left:.4rem; }
+.lg-list{ list-style:none; padding:0; margin:.6rem 0 0; }
+.lg-list li{ display:flex; justify-content:space-between; gap:1rem; padding:.35rem 0; border-top:1px solid var(--border); font-size:.9rem; color:var(--text); }
+.lg-list li[hidden], details.lg[hidden]{ display:none; }
+.lg-m{ color:var(--text-dim); white-space:nowrap; font-variant-numeric:tabular-nums; }
+@media (max-width:560px){ .lg-list li{ flex-direction:column; gap:.1rem; } }
+</style>
+<script>(function(){var q=document.getElementById("lens-q"),cnt=document.getElementById("lens-count"),none=document.getElementById("lens-none"),gs=[].slice.call(document.querySelectorAll("details.lg")),all=document.querySelectorAll(".lg-list li").length,shownT=${JSON.stringify(c.shown)},was=gs.map(function(g){return g.open});function run(){var v=q.value.trim().toLowerCase(),terms=v?v.split(/\\s+/):[],n=0;gs.forEach(function(g,i){var hit=0;[].forEach.call(g.querySelectorAll("li"),function(li){var ok=terms.every(function(t){return li.getAttribute("data-s").indexOf(t)>-1});li.hidden=!ok;if(ok)hit++});g.hidden=!hit;if(terms.length){g.open=!!hit}else{g.open=was[i]}n+=hit});cnt.textContent=terms.length?shownT.replace("{n}",n).replace("{t}",all):"";none.hidden=!(terms.length&&!n)}q.addEventListener("input",run)})();</script>
+<script>document.getElementById("copy-list").addEventListener("click",function(){var s=document.getElementById("copy-state");fetch("${root}lenses.json").then(function(r){return r.text()}).then(function(t){return navigator.clipboard.writeText(t)}).then(function(){s.textContent=${JSON.stringify(c.copied)}}).catch(function(){s.textContent=${JSON.stringify(c.failed)}})});</script>
+` +
+		foot(lang, root)
+	);
+}
+
 // ---------- write ----------
 function write(rel, content) {
 	const file = path.join(DOCS, rel);
@@ -562,6 +686,7 @@ function write(rel, content) {
 }
 for (const lang of ["en", "ru"]) {
 	write(`${lang === "ru" ? "ru/" : ""}privacy/index.html`, privacyPage(lang));
+	write(`${lang === "ru" ? "ru/" : ""}lenses-data/index.html`, lensDataPage(lang));
 	const base = lang === "ru" ? "ru/lenses" : "lenses";
 	write(`${base}/index.html`, hubPage(lang));
 	for (const l of LENSES) write(`${base}/${l.id}/index.html`, lensPage(l, lang));

@@ -190,6 +190,8 @@ https://aleksandr-kai.github.io/photosim/lenses/sig30/
 https://aleksandr-kai.github.io/photosim/ru/lenses/sig30/
 https://aleksandr-kai.github.io/photosim/lenses/sig56/
 https://aleksandr-kai.github.io/photosim/ru/lenses/sig56/
+https://aleksandr-kai.github.io/photosim/lenses/sig1018/
+https://aleksandr-kai.github.io/photosim/ru/lenses/sig1018/
 https://aleksandr-kai.github.io/photosim/lenses/sig1835/
 https://aleksandr-kai.github.io/photosim/ru/lenses/sig1835/
 https://aleksandr-kai.github.io/photosim/lenses/sig1850/
