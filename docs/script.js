@@ -5,6 +5,7 @@
 		en: {
 			subtitle: "Pick a lens, set your distance, see what stays sharp",
 			dragHint: "Drag the camera to change its height",
+			rotateHint: "Rotate the phone to landscape: the scene does not fit this width",
 			viewBtn: "Camera view",
 			viewExp: "experimental",
 			viewTitle: "View from the camera (experiment)",
@@ -76,6 +77,7 @@
 			subtitle:
 				"Выберите объектив, задайте расстояние и посмотрите, что останется резким",
 			dragHint: "Перетащите камеру, чтобы изменить её высоту",
+			rotateHint: "Поверните телефон горизонтально: на такой ширине схема не помещается",
 			viewBtn: "Вид из камеры",
 			viewExp: "экспериментально",
 			viewTitle: "Вид из камеры (эксперимент)",

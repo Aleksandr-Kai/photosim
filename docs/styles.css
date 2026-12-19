@@ -841,3 +841,10 @@
   .cv-na{position:absolute; inset:0; align-items:center; justify-content:center; padding:1rem 1.4rem; text-align:center; font-size:0.9rem; line-height:1.4; font-weight:500; color:#2c3634; background:#e4e7e7;}
   .view-wrap{display:flex; flex-direction:column; align-items:center; gap:0.2rem;}
   .view-exp{font-size:0.62rem; letter-spacing:0.04em; text-transform:uppercase; color:var(--text-dim);}
+
+  /* a narrow portrait screen has no room for the scene: ask for landscape */
+  .rotate-hint{display:none;}
+  @media (max-width:480px) and (orientation:portrait){
+    .ruler-wrap{min-height:9rem;}
+    .rotate-hint{position:absolute; inset:0; z-index:60; display:flex; align-items:center; justify-content:center; padding:1.2rem; text-align:center; font-size:0.95rem; line-height:1.4; color:var(--text); background:var(--surface-2);}
+  }
